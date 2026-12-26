@@ -111,7 +111,7 @@ The self-test checks:
 - sounds, the cache, background renders, playing with jitter, waveform peaks, WAV files, saving and loading, and the demo.
 
 No sound plays out loud: the test runs with the master gain at 0. Eight checksums of the results must be the same on every
-platform. All gave `af06501f3a5a4bca`.
+platform. All gave `af06501f3a5a4bca`, on the two real phones too.
 
 | Platform | Passed | Failed | Synth |
 |---|---|---|---|
@@ -121,13 +121,17 @@ platform. All gave `af06501f3a5a4bca`.
 | HTML5 (Edge, headless) | 841 | 0 | JavaScript (`GMSfxr_web`) |
 | Android (emulator, arm64) | 844 | 0 | native (.so) |
 | iOS (simulator) | 844 | 0 | native (xcframework) |
+| **Pixel 9** (real phone) | 844 | 0 | native (.so, arm64) |
+| **iPhone 13** (real phone) | 844 | 0 | native (xcframework) |
 
 HTML5 has three checks fewer: those of `audio_sound_length`, which GameMaker's web runner can't answer for buffer
 sounds.
 
 All are VM builds of GameMaker 2024.14.4.268.
 
-**Never tried:** real phones and tablets, YYC builds, Firefox and Safari, consoles.
+On both phones the self-test started by itself, silent, with no permission question.
+
+**Never tried:** tablets, other phones, YYC builds, Firefox and Safari, consoles.
 
 ### Speed
 
@@ -141,6 +145,8 @@ Milliseconds to render a 0.5 s sound:
 | HTML5 (Edge on the laptop) | 31.5 | 33.6 | 17.8 | 20.5 | 644 |
 | Android (emulator) | 2.2 | 3.0 | 2.0 | 1.8 | 195 |
 | iOS (simulator) | 47.0* | 9.4 | 3.0 | 2.3 | 375 |
+| Pixel 9 | 1.8 | 4.0 | 2.0 | 2.1 | 177 |
+| iPhone 13 | 0.8 | 2.2 | 0.9 | 1.2 | 172 |
 
 \* The first render of the run; the others show what a render costs once the app is warm.
 
