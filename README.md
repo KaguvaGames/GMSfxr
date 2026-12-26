@@ -50,6 +50,20 @@ sfxr_wave_free(w);
 
 All 40 functions: [docs/API.md](docs/API.md).
 
+## When to use it
+
+**A good choice for:**
+
+- Retro games that need coins, lasers, jumps and explosions without any sound files.
+- Sounds that differ a little each time, so ten coins in a row don't sound the same.
+- Games where players make, save and share their own sounds as a short text.
+
+**Better with something else:**
+
+- A few fixed effects: design them free at sfxr.me, save them as WAV files and play them with audio_play_sound.
+- Realistic sounds such as footsteps, voices or rain: recorded sounds are better, as this makes only simple retro tones and noise.
+- Many new sounds at once in a web game: a half-second sound took about 32 ms there, so make them while loading.
+
 ## Install
 
 Copy into your project, from `source/GMSfxr_gml`:
