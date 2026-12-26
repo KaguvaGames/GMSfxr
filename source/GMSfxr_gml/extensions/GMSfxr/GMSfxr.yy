@@ -1,0 +1,191 @@
+{
+  "$GMExtension": "",
+  "%Name": "GMSfxr",
+  "androidactivityinject": null,
+  "androidclassname": "GMSfxr",
+  "androidcodeinjection": "",
+  "androidinject": null,
+  "androidmanifestinject": null,
+  "androidPermissions": [],
+  "androidProps": true,
+  "androidsourcedir": "",
+  "author": "",
+  "classname": "GMSfxr",
+  "copyToTargets": -1,
+  "description": "GMSfxr native synth: renders sfxr / jsfxr sound effects (Windows, macOS, Linux, Android, iOS)",
+  "exportToGame": true,
+  "extensionVersion": "1.0.0",
+  "files": [
+    {
+      "$GMExtensionFile": "v1",
+      "%Name": "",
+      "constants": [],
+      "copyToTargets": -1,
+      "filename": "GMSfxr.ext",
+      "final": "",
+      "functions": [
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__sfxr_native_version",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {String}",
+          "externalName": "__EXT_NATIVE____sfxr_native_version",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__sfxr_native_version",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 1
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__sfxr_native_ready",
+          "argCount": 0,
+          "args": [],
+          "documentation": "@returns {Real}",
+          "externalName": "__EXT_NATIVE____sfxr_native_ready",
+          "help": "",
+          "hidden": false,
+          "kind": 4,
+          "name": "__sfxr_native_ready",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "____sfxr_native_render",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _arg_buffer\n@param {Real} _arg_buffer_length\n@returns {Real}",
+          "externalName": "__EXT_NATIVE____sfxr_native_render",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "____sfxr_native_render",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        },
+        {
+          "$GMExtensionFunction": "",
+          "%Name": "__GMSfxr_queue_buffer",
+          "argCount": 2,
+          "args": [
+            1,
+            2
+          ],
+          "documentation": "@param {Pointer} _buffer_ptr\n@param {Real} _buffer_size",
+          "externalName": "__EXT_NATIVE__GMSfxr_queue_buffer",
+          "help": "",
+          "hidden": true,
+          "kind": 4,
+          "name": "__GMSfxr_queue_buffer",
+          "resourceType": "GMExtensionFunction",
+          "resourceVersion": "2.0",
+          "returnType": 2
+        }
+      ],
+      "init": "",
+      "kind": 4,
+      "name": "",
+      "origname": "",
+      "ProxyFiles": [
+        {
+          "$GMProxyFile": "",
+          "%Name": "GMSfxr.js",
+          "name": "GMSfxr.js",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 5
+        },
+        {
+          "$GMProxyFile": "",
+          "%Name": "GMSfxr.dll",
+          "name": "GMSfxr.dll",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 6
+        },
+        {
+          "$GMProxyFile": "",
+          "%Name": "libGMSfxr.dylib",
+          "name": "libGMSfxr.dylib",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 1
+        },
+        {
+          "$GMProxyFile": "",
+          "%Name": "libGMSfxr.so",
+          "name": "libGMSfxr.so",
+          "resourceType": "GMProxyFile",
+          "resourceVersion": "2.0",
+          "TargetMask": 7
+        }
+      ],
+      "resourceType": "GMExtensionFile",
+      "resourceVersion": "2.0",
+      "uncompress": false,
+      "usesRunnerInterface": false
+    }
+  ],
+  "gradleinject": null,
+  "hasConvertedCodeInjection": true,
+  "helpfile": "",
+  "HTML5CodeInjection": "",
+  "html5Props": false,
+  "IncludedResources": [],
+  "installdir": "",
+  "iosCocoaPodDependencies": "",
+  "iosCocoaPods": "",
+  "ioscodeinjection": "",
+  "iosdelegatename": "",
+  "iosplistinject": "",
+  "iosProps": true,
+  "iosSystemFrameworkEntries": [],
+  "iosThirdPartyFrameworkEntries": [
+    {
+      "$GMExtensionFrameworkEntry": "",
+      "%Name": "GMSfxr.xcframework",
+      "embed": 0,
+      "name": "GMSfxr.xcframework",
+      "resourceType": "GMExtensionFrameworkEntry",
+      "resourceVersion": "2.0",
+      "weakReference": false
+    }
+  ],
+  "license": "See LICENSE",
+  "maccompilerflags": "",
+  "maclinkerflags": "-ObjC",
+  "macsourcedir": "",
+  "name": "GMSfxr",
+  "options": [],
+  "optionsFile": "options.json",
+  "packageId": "",
+  "parent": {
+    "name": "GMSfxr",
+    "path": "folders/GMSfxr.yy"
+  },
+  "productId": "",
+  "resourceType": "GMExtension",
+  "resourceVersion": "2.0",
+  "sourcedir": "",
+  "supportedTargets": -1,
+  "tvosclassname": null,
+  "tvosCocoaPodDependencies": "",
+  "tvosCocoaPods": "",
+  "tvoscodeinjection": "",
+  "tvosdelegatename": null,
+  "tvosmaccompilerflags": "",
+  "tvosmaclinkerflags": "",
+  "tvosplistinject": null,
+  "tvosProps": false,
+  "tvosSystemFrameworkEntries": [],
+  "tvosThirdPartyFrameworkEntries": []
+}

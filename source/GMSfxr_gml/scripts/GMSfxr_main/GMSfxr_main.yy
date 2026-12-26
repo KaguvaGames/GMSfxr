@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMSfxr_main",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMSfxr_main",
+  "parent":{"name":"GMSfxr","path":"folders/GMSfxr.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

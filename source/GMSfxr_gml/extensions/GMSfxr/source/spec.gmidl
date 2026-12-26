@@ -1,0 +1,21 @@
+[gml_api]
+module GMSfxr;
+
+// GMSfxr: the native part. It runs the synth (src/core/sfxr_core.cpp), the same operations as the GML in the script
+// GMSfxr_main, about 100 times faster than GML on GameMaker's VM. Games call the sfxr_* functions of GMSfxr_main, which
+// use this when the extension is there and GML when it is not.
+
+// "GMSfxr 1.0.0"
+[global, bind = typed_gml]
+function __sfxr_native_version() : string;
+
+// True once the native part can be called
+[global, bind = typed_gml]
+function __sfxr_native_ready() : bool;
+
+// Renders one sound. params: 26 doubles in jsfxr's order (wave_type ... p_hpf_ramp, sound_vol, sample_rate,
+// sample_size), then the seed and the most samples to write. Writes 8-bit unsigned or 16-bit signed samples into out
+// (out_size bytes). Returns the number of samples, or -1 when out is too small. Then params holds, after those 28
+// doubles, the clipped samples and 1 when the sound was cut at the most samples.
+[global, bind = typed_gml]
+function __sfxr_native_render([type_hint = buffer] params : gmval, [type_hint = buffer] out : gmval, out_size : real) : real;
