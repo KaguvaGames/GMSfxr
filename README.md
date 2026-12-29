@@ -192,12 +192,12 @@ Checked on 25 December 2026.
 
 ## Support
 
-GMSfxr is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMSfxr is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-Free for any purpose, also in games you sell, with one line in the credits: "Uses GMSfxr by Kaguva Games". See
+Free for any purpose, also in games you sell, with one line in the credits: "Uses GMSfxr by Kaguva". See
 [LICENSE](LICENSE).
 
 GMSfxr's synthesizer is a port of jsfxr, itself a port of sfxr by Tomas Pettersson (MIT). GMSfxr isn't made or endorsed
