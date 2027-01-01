@@ -117,6 +117,7 @@ function test_begin() {
     test_add("odd sounds", test_odd);
     test_add("sounds", test_sounds);
     test_add("cache", test_cache);
+    test_add("sounds after freed ones", test_sound_again);
     test_add("background render", test_async);
     test_add("play and jitter", test_play);
     test_add("wave peaks and WAV", test_wave);
@@ -445,6 +446,16 @@ function test_cache() {
     sfxr_cache_clear();
     test_same(sfxr_cache_count(), 0, "cleared");
     test_ok(is_undefined(sfxr_sound_wave(a)), "cleared sounds are freed");
+}
+
+/// A sound that is made after another one was freed has its samples: in browsers every second one was silent (see GMSfxr_web.js).
+function test_sound_again() {
+    var p = sfxr_preset("blip", 4), i, snd;
+    for (i = 0; i < 6; i++) {
+        snd = sfxr_sound_create(p);
+        test_ok(audio_exists(snd), "sound " + string(i + 1) + " is there (" + string(snd) + ")");
+        sfxr_sound_free(snd);
+    }
 }
 
 /// Waits for a background render, then compares it with the same render done at once.

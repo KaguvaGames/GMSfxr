@@ -83,8 +83,8 @@ Or import the `GMSfxr` and `ExtensionCore` folders of the demo project with Game
   the background, 2 ms of each frame. `sfxr_render_async` does the same for one sound and calls you back.
 - **Sounds you make and drop** (a sound editor, mutating): free them with `sfxr_sound_free`. The cache holds what you
   play until `sfxr_cache_clear`.
-- **HTML5:** GameMaker's web runner throws in `audio_sound_length` for buffer sounds. Use `sfxr_sound_seconds(sound)`.
-  Browsers play nothing before the player's first tap or key.
+- **HTML5:** browsers open their audio a moment after the player's first click or tap (a key alone doesn't do it in 2024.14), and a
+  sound asked for before that returns -1: play it when `audio_system_is_available()` is true, as the demo does.
 - **Your own randomness:** presets, random and mutate take a seed; without one they use GameMaker's `random`. The
   jitter has its own random numbers (`sfxr_jitter_seed`).
 
@@ -129,17 +129,17 @@ platform. All gave `af06501f3a5a4bca`, on the two real phones too.
 
 | Platform | Passed | Failed | Synth |
 |---|---|---|---|
-| Windows 11 (laptop) | 844 | 0 | native (DLL) |
+| Windows 11 (PC), 1 January 2027 | 850 | 0 | native (DLL) |
 | macOS (Mac mini, Apple silicon) | 844 | 0 | native (dylib, arm64 + x86_64) |
 | Linux (Ubuntu, virtual machine) | 844 | 0 | native (.so, glibc 2.34 or later) |
-| HTML5 (Edge, headless) | 841 | 0 | JavaScript (`GMSfxr_web`) |
+| HTML5 (Edge, headless), 1 January 2027 | 847 | 0 | JavaScript (`GMSfxr_web`) |
 | Android (emulator, arm64) | 844 | 0 | native (.so) |
 | iOS (simulator) | 844 | 0 | native (xcframework) |
 | **Pixel 9** (real phone) | 844 | 0 | native (.so, arm64) |
 | **iPhone 13** (real phone) | 844 | 0 | native (xcframework) |
 
-HTML5 has three checks fewer: those of `audio_sound_length`, which GameMaker's web runner can't answer for buffer
-sounds.
+Six checks are new since the other runs: sounds made after another one was freed. HTML5 has three checks fewer: the
+self-test leaves out two of `audio_sound_length` and one of a saved WAV file there.
 
 All are VM builds of GameMaker 2024.14.4.268.
 

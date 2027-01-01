@@ -22,7 +22,7 @@ function demo_switch(name) {
 function demo_begin(shots) {
     global.demo = {
         shots: shots, params: sfxr_preset("pickupCoin", 3), sound: -1, wave: undefined, peaks: [], buttons: [], sliders: [],
-        drag: -1, preset: "pickupCoin", seed: 3, jitter: false, message: "", render_ms: 0, text_mode: 0,
+        drag: -1, preset: "pickupCoin", seed: 3, jitter: false, message: "", render_ms: 0, text_mode: 0, late: -1,
     };
     if (shots) audio_master_gain(0);
     demo_layout();
@@ -75,7 +75,9 @@ function demo_make(play) {
 function demo_play() {
     var D = global.demo;
     if (D.sound < 0 || D.shots) return;
-    sfxr_play(D.sound, D.jitter ? { pitch_jitter: 0.08, gain_jitter: 0.15 } : undefined);
+    var v = sfxr_play(D.sound, D.jitter ? { pitch_jitter: 0.08, gain_jitter: 0.15 } : undefined);
+    // a browser opens its audio a moment after the first click: demo_step plays the sound then
+    D.late = (v < 0 && !audio_system_is_available()) ? current_time : -1;
 }
 
 function demo_press(b) {
@@ -135,6 +137,11 @@ function demo_slider_range(name) {
 
 function demo_step() {
     var D = global.demo, mx = device_mouse_x_to_gui(0), my = device_mouse_y_to_gui(0), i, b, s, r, v;
+    if (D.late >= 0 && audio_system_is_available()) {
+        v = current_time - D.late < 3000;
+        D.late = -1;
+        if (v) demo_play();
+    }
     if (mouse_check_button_pressed(mb_left)) {
         for (i = 0; i < array_length(D.buttons); i++) {
             b = D.buttons[i];
